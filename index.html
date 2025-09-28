@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чёрный архив</title>
+<style>
+@font-face {
+  font-family: 'Trattatello';
+  src: url('fonts/trattatello.ttf') format('truetype');
+}
+body {
+  margin:0;
+  background:#000;
+  font-family:'Trattatello', cursive;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Слайдер */
+.slider {
+  position:relative;
+  margin:50px 0;
+  width:80vw;
+  height:60vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.slider img {
+  max-width:60%;
+  max-height:100%;
+  object-fit:contain;
+  border:3px solid #444;
+  border-radius:10px;
+  display:block;
+  z-index:1;
+  opacity:0;
+  transform: translateX(50px);
+  transition: all 0.5s ease;
+}
+
+/* стрелки */
+.arrow {
+  font-size:48px;
+  color:#aaa;
+  cursor:pointer;
+  user-select:none;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:2;
+}
+.arrow:hover { color:#0f0; }
+.left { left:calc(50% - 30% - 50px); }
+.right { right:calc(50% - 30% - 50px); }
+
+/* подписи */
+.top-labels, .bottom-labels {
+  position:absolute;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 50px;
+  font-size:16px;
+  z-index:2;
+  opacity:0;
+  animation: fadeText 1s forwards;
+}
+.top-labels { top:10px; }
+.bottom-labels { bottom:10px; }
+@keyframes fadeText {
+  0% { opacity:0; transform: translateY(-20px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+
+/* ссылки ПОДВАЛ83 */
+.link { color: inherit; text-decoration: none; cursor: pointer; }
+.link:hover { color: #0f0; }
+
+/* боковые надписи "АРХИВ" */
+.side-label {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  color:#0f0;
+  font-size:24px;
+  font-family:'Trattatello', cursive;
+  user-select:none;
+  z-index:2;
+  opacity:0;
+  animation: fadeText 1s forwards;
+}
+.side-left { left:10px; }
+.side-right { right:10px; }
+
+/* счётчик */
+.counter {
+  position:absolute;
+  top:-40px;
+  width:100%;
+  text-align:center;
+  font-size:20px;
+  z-index:2;
+  opacity:0;
+  animation: fadeText 1s forwards;
+}
+
+/* прогресс-бар */
+.progress-bar {
+  position:absolute;
+  bottom:-10px;
+  left:0;
+  height:5px;
+  background:#0f0;
+  width:0%;
+  transition: width 0.5s ease;
+}
+
+/* кнопка музыки */
+#musicControl {
+  position: fixed;
+  bottom: 60px;
+  right: 20px;
+  z-index: 10;
+  cursor: grab;
+}
+#musicBtn {
+  background: rgba(255,255,255,0.1);
+  color: #0f0;
+  border: 1px solid #0f0;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-family: 'Trattatello', cursive;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#musicBtn:hover { background: rgba(0,255,0,0.2); color: #fff; }
+
+/* ДИАЛОГ */
+#dialogHeader {
+  margin:50px 0 20px 0;
+  font-size:28px;
+  color:#0f0;
+  font-family:'Trattatello', cursive;
+  text-align:center;
+}
+
+/* ИСТОРИЯ */
+#historySection {
+  width: 80%;
+  text-align: center;
+  margin: 50px auto;
+  font-family: 'Trattatello', cursive;
+}
+#historySection h2 {
+  color: #00f; /* синий заголовок */
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+#historySection p {
+  color: #f00; /* красный текст */
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: justify;
+}
+#historySection a {
+  color: #f00;
+  text-decoration: underline;
+}
+#historySection a:hover {
+  color: #0f0;
+}
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic">
+  <source src="music/bmg.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Первые слайды -->
+<div class="slider" id="slider1">
+  <div class="top-labels">
+    <a href="https://podval83.myshopify.com" target="_blank" class="link">ПОДВАЛ83</a>
+    <a href="https://podval83.myshopify.com" target="_blank" class="link">ПОДВАЛ83</a>
+  </div>
+  <span class="side-label side-left">АРХИВ</span>
+  <span class="side-label side-right">АРХИВ</span>
+  <span class="arrow left" onclick="prevSlide(1)">&#10094;</span>
+  <img id="img1" src="images/01.jpg">
+  <span class="arrow right" onclick="nextSlide(1)">&#10095;</span>
+  <div class="counter" id="counter1">1 / 15</div>
+  <div class="progress-bar" id="progress1"></div>
+  <div class="bottom-labels">
+    <a href="https://podval83.myshopify.com" target="_blank" class="link">ПОДВАЛ83</a>
+    <a href="https://podval83.myshopify.com" target="_blank" class="link">ПОДВАЛ83</a>
+  </div>
+</div>
+
+<div class="slider" id="slider2">
+  <div class="top-labels"><a href="https://podval83.myshopify.com" target="_blank" class="link">ПОДВАЛ83</a></div>
+  <span class="side-label side-left">АРХИВ</span>
+  <span class="side-label side-right">АРХИВ</span>
+  <span class="arrow left" onclick="prevSlide(2)">&#10094;</span>
+  <img id="img2" src="images/16.jpg">
+  <span class="arrow right" onclick="nextSlide(2)">&#10095;</span>
+  <div class="counter" id="counter2">16 / 30</div>
+  <div class="progress-bar" id="progress2"></div>
+</div>
+
+<div class="slider" id="slider3">
+  <div class="top-labels"><a href="https://podval83.myshopify.com" target="_blank" class="link">ПОДВАЛ83</a></div>
+  <span class="side-label side-left">АРХИВ</span>
+  <span class="side-label side-right">АРХИВ</span>
+  <span class="arrow left" onclick="prevSlide(3)">&#10094;</span>
+  <img id="img3" src="images/31.jpg">
+  <span class="arrow right" onclick="nextSlide(3)">&#10095;</span>
+  <div class="counter" id="counter3">31 / 42</div>
+  <div class="progress-bar" id="progress3"></div>
+</div>
+
+<!-- ДИАЛОГ -->
+<div id="dialogHeader">ДИАЛОГ</div>
+
+<!-- Новые группы -->
+<div class="slider" id="slider4">
+  <div class="top-labels"><a href="https://www.instagram.com/mykhailoolieinikov" target="_blank" class="link">Миша Олейников</a></div>
+  <span class="side-label side-left">АРХИВ</span>
+  <span class="side-label side-right">АРХИВ</span>
+  <span class="arrow left" onclick="prevSlide(4)">&#10094;</span>
+  <img id="img4" src="images/43.jpg">
+  <span class="arrow right" onclick="nextSlide(4)">&#10095;</span>
+  <div class="counter" id="counter4">43 / 70</div>
+  <div class="progress-bar" id="progress4"></div>
+</div>
+
+<div class="slider" id="slider5">
+  <div class="top-labels"><a href="https://www.instagram.com/yanblokx" target="_blank" class="link">Ян Блок</a></div>
+  <span class="side-label side-left">АРХИВ</span>
+  <span class="side-label side-right">АРХИВ</span>
+  <span class="arrow left" onclick="prevSlide(5)">&#10094;</span>
+  <img id="img5" src="images/71.jpg">
+  <span class="arrow right" onclick="nextSlide(5)">&#10095;</span>
+  <div class="counter" id="counter5">71 / 74</div>
+  <div class="progress-bar" id="progress5"></div>
+</div>
+
+<div class="slider" id="slider6">
+  <div class="top-labels"><a href="https://www.instagram.com/999yessirskiii" target="_blank" class="link">999yessirskiii</a></div>
+  <span class="side-label side-left">АРХИВ</span>
+  <span class="side-label side-right">АРХИВ</span>
+  <span class="arrow left" onclick="prevSlide(6)">&#10094;</span>
+  <img id="img6" src="images/75.jpg">
+  <span class="arrow right" onclick="nextSlide(6)">&#10095;</span>
+  <div class="counter" id="counter6">75 / 80</div>
+  <div class="progress-bar" id="progress6"></div>
+</div>
+
+<!-- Кнопка музыки -->
+<div id="musicControl">
+  <button id="musicBtn">🎵 НАВАРИ МУЗЛА</button>
+</div>
+
+<!-- ИСТОРИЯ -->
+<div id="historySection">
+  <h2>ИСТОРИЯ</h2>
+  <p>
+    Бренд <strong>ПОДВАЛ83</strong> был создан двумя соседями по камере в 115-й хате. Им надоело носить дерьмовые вещи, и они решили делать свои принты. Посмотрев разные способы, они остановились на шелкографии (трафаретная печать). Само название было вдохновлено от «Квартал 95», а также от «Подмост». Если присмотреться, в слове «Подвал» есть префикс от «Подмост» и окончание от «Квартал». А цифра 83 взята из адреса 115-й хаты — 38 83, только в зеркальном виде.
+  </p>
+  <p>
+    Уникальность бренда в том, что его не будут носить лохи. Чтобы купить вещь, нужно сначала пройти специальный опрос и фейс-контроль. Принты несложные, но несут за собой огромный смысл и представляют андеграунд-культуру. Целевая аудитория — главное, чтобы не были долбоёбы. Например, Миша Олейников купить <strong>ПОДВАЛ83</strong> не сможет. Ключевым событием, которое повлияло на бренд, стала переписка с Мишей Олейниковым (её можно посмотреть на сайте выше). Именно она натолкнула на то, что нельзя продавать вещи долбоёбам.
+  </p>
+  <p>
+    Первые вещи коллекции:  
+    1) простой принт нового лого «Подмост», которым была напечатана вся футболка. Ян Блок выложил её в историю «Подмоста» и добавил в избранное.  
+    2) лонгслив, на котором виднеются принты «Малишь Антон», «Метель» и «Подмост Ведьмак». Последний также был нанесён на футболку и другой лонгслив.  
+    3) принт «ПОДВАЛ83» обычным шрифтом, где буква «Д» перевёрнута на 90 градусов. Этот принт есть на том лонгсливе и на футболке «Витчер».  
+    4) этап, перевернувший мир — куча новых принтов, которые можно посмотреть на сайте.
+  </p>
+  <p>
+    Все актуальные вещи можно найти по ссылке:  
+    <a href="https://podval83.myshopify.com" target="_blank">podval83.myshopify.com</a>
+  </p>
+</div>
+
+<script>
+// -------- SLIDERS --------
+let sliders = [
+  {img:document.getElementById('img1'), counter:document.getElementById('counter1'), progress:document.getElementById('progress1'), index:0, total:15},
+  {img:document.getElementById('img2'), counter:document.getElementById('counter2'), progress:document.getElementById('progress2'), index:0, total:15},
+  {img:document.getElementById('img3'), counter:document.getElementById('counter3'), progress:document.getElementById('progress3'), index:0, total:12},
+  {img:document.getElementById('img4'), counter:document.getElementById('counter4'), progress:document.getElementById('progress4'), index:0, total:28},
+  {img:document.getElementById('img5'), counter:document.getElementById('counter5'), progress:document.getElementById('progress5'), index:0, total:4},
+  {img:document.getElementById('img6'), counter:document.getElementById('counter6'), progress:document.getElementById('progress6'), index:0, total:6},
+];
+
+let images = [
+  Array.from({length:42},(_,i)=>`images/${String(i+1).padStart(2,'0')}.jpg`).slice(0,15),
+  Array.from({length:42},(_,i)=>`images/${String(i+1).padStart(2,'0')}.jpg`).slice(15,30),
+  Array.from({length:42},(_,i)=>`images/${String(i+1).padStart(2,'0')}.jpg`).slice(30,42),
+  Array.from({length:28},(_,i)=>`images/${i+43}.jpg`),
+  Array.from({length:4},(_,i)=>`images/${i+71}.jpg`),
+  Array.from({length:6},(_,i)=>`images/${i+75}.jpg`)
+];
+
+function updateSlider(sliderNum){
+  let s = sliders[sliderNum-1];
+  s.img.src = images[sliderNum-1][s.index];
+  s.counter.textContent = `${s.index+1} / ${s.total}`;
+  s.progress.style.width = `${((s.index+1)/s.total)*100}%`;
+  s.img.style.opacity = 1;
+  s.img.style.transform = 'translateX(0)';
+}
+function prevSlide(sliderNum){
+  let s = sliders[sliderNum-1];
+  if(s.index>0) s.index--;
+  updateSlider(sliderNum);
+}
+function nextSlide(sliderNum){
+  let s = sliders[sliderNum-1];
+  if(s.index<s.total-1) s.index++;
+  updateSlider(sliderNum);
+}
+sliders.forEach((_,i)=>updateSlider(i+1));
+
+// -------- AUDIO --------
+const tracks = ['music/bmg.mp3','music/ll.mp3','music/qq.mp3','music/ss.mp3','music/ww.mp3'];
+let currentTrack = 0;
+const audio = document.getElementById('bgMusic');
+audio.src = tracks[currentTrack];
+audio.volume = 0.1;
+
+const musicControl = document.getElementById('musicControl');
+const musicBtn = document.getElementById('musicBtn');
+
+let dragDetected = false;
+let dragThreshold = 6;
+let isDragging=false,startX=0,startY=0,origLeft=0,origTop=0,moved=false;
+
+musicBtn.addEventListener('click', ()=>{
+  if(dragDetected){ dragDetected=false; return; }
+  if(audio.paused){ audio.play(); musicBtn.textContent='🎵 ВИРУБАЙ'; }
+  else { audio.pause(); musicBtn.textContent='🎵 НАВАРИ МУЗЛА'; }
+});
+
+audio.addEventListener('ended', ()=>{
+  currentTrack = (currentTrack + 1) % tracks.length;
+  audio.src = tracks[currentTrack];
+  audio.play().catch(()=>{});
+});
+
+// -------- DRAG MUSIC CONTROL --------
+(function(){
+  const ctrl = musicControl;
+  function setPos(l,t){
+    const w=window.innerWidth,h=window.innerHeight;
+    const cw=ctrl.offsetWidth,ch=ctrl.offsetHeight;
+    l=Math.max(0,Math.min(l,w-cw));
+    t=Math.max(0,Math.min(t,h-ch));
+    ctrl.style.left=l+'px'; ctrl.style.top=t+'px';
+    ctrl.style.right='auto'; ctrl.style.bottom='auto';
+  }
+  ctrl.addEventListener('mousedown',(e)=>{
+    if(e.button!==0) return;
+    startX=e.clientX; startY=e.clientY;
+    const r=ctrl.getBoundingClientRect();
+    origLeft=r.left; origTop=r.top;
+    moved=false; isDragging=true;
+    document.body.style.userSelect='none';
+  });
+  document.addEventListener('mousemove',(e)=>{
+    if(!isDragging) return
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if(!moved && Math.sqrt(dx*dx+dy*dy)>dragThreshold){
+      moved = true;
+      dragDetected = true;
+    }
+    if(moved){
+      setPos(origLeft+dx, origTop+dy);
+    }
+  });
+  document.addEventListener('mouseup',()=>{
+    if(isDragging){
+      isDragging=false;
+      document.body.style.userSelect='';
+    }
+  });
+})();
+</script>
+</body>
+</html>
